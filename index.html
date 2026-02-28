@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Loading...</title>
+<style>
+body {
+  margin:0;
+  background:black;
+  overflow:hidden;
+}
+canvas {
+  display:block;
+}
+#msg {
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  color:white;
+  font-size:24px;
+  font-family:sans-serif;
+}
+</style>
+</head>
+<body>
+<div id="msg">กำลังโหลด... กรุณารอ</div>
+<canvas id="c"></canvas>
+
+<script>
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+for(let i=0;i<800;i++){   // ปรับเลขให้หนักขึ้น/เบาลง
+  particles.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    dx: (Math.random()-0.5)*4,
+    dy: (Math.random()-0.5)*4
+  });
+}
+
+function animate(){
+  ctx.fillStyle="rgba(0,0,0,0.2)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="lime";
+  particles.forEach(p=>{
+    p.x+=p.dx;
+    p.y+=p.dy;
+    ctx.fillRect(p.x,p.y,2,2);
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+// เสียงดังหลัง 5 วิ
+setTimeout(()=>{
+  const audio = new Audio("https://www.soundjay.com/human/screaming-01.mp3");
+  audio.play();
+  alert("👻 Boo!");
+},5000);
+</script>
+
+</body>
+</html>
